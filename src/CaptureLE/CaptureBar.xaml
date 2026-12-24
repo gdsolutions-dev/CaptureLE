@@ -1,0 +1,42 @@
+<Window x:Class="CaptureLE.CaptureBar"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="CaptureLE" SizeToContent="WidthAndHeight" WindowStyle="None" AllowsTransparency="True"
+        Background="Transparent" Topmost="True" ShowInTaskbar="False" ResizeMode="NoResize"
+        FontFamily="Segoe UI" FontSize="13" Foreground="{DynamicResource TextBrush}">
+    <!-- Mini-barre flottante : se déplace en la saisissant par le point rouge ou le fond. -->
+    <Border Margin="12" CornerRadius="26" Background="{DynamicResource PanelBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1"
+            Padding="10,7" MouseLeftButtonDown="Bar_MouseDown">
+        <Border.Effect>
+            <DropShadowEffect BlurRadius="14" ShadowDepth="2" Opacity="0.25"/>
+        </Border.Effect>
+        <StackPanel Orientation="Horizontal">
+            <Ellipse Width="14" Height="14" Fill="{StaticResource CaptureBrush}" Margin="4,0,10,0" VerticalAlignment="Center"
+                     Cursor="SizeAll" ToolTip="Déplacer"/>
+            <Button Style="{StaticResource CaptureButton}" Padding="14,7" ToolTip="Capturer" Click="Capture_Click">
+                <Button.Resources>
+                    <Style TargetType="Border">
+                        <Setter Property="CornerRadius" Value="18"/>
+                    </Style>
+                </Button.Resources>
+                <StackPanel Orientation="Horizontal">
+                    <Ellipse Width="12" Height="12" Stroke="White" StrokeThickness="2.5" Margin="0,0,7,0"/>
+                    <TextBlock Text="Capturer"/>
+                </StackPanel>
+            </Button>
+            <Button x:Name="ModeButton" Style="{StaticResource SecondaryButton}" Margin="8,0,0,0" Padding="8,3" FontSize="12" MinWidth="78"
+                    ToolTip="Mode de capture (cliquer pour changer)" Click="Mode_Click"/>
+            <ToggleButton x:Name="CursorToggle" Style="{StaticResource IconToggle}" Content="&#xE962;" Margin="6,0,2,0" ToolTip="Capturer le pointeur"/>
+            <ToggleButton x:Name="EditorToggle" Style="{StaticResource IconToggle}" Content="&#xE70F;" Margin="2,0" ToolTip="Ouvrir l'Editor après capture"/>
+            <ToggleButton x:Name="CopyToggle" Style="{StaticResource IconToggle}" Content="&#xE8C8;" Margin="2,0" ToolTip="Copier aussi dans le presse-papiers, avec ou sans l'Editor"/>
+            <ToggleButton x:Name="TempToggle" Style="{StaticResource IconToggle}" Content="&#xE8B7;" Margin="2,0" ToolTip="Ajouter au dossier temporaire (sans l'Editor)"/>
+            <TextBlock x:Name="AutoDot" Text="●" Foreground="{StaticResource CaptureBrush}" VerticalAlignment="Center" Margin="4,0,0,0" Visibility="Collapsed"/>
+            <Button x:Name="HotkeyLabel" Margin="8,0" Padding="8,3" Style="{StaticResource SecondaryButton}" FontFamily="Consolas" FontSize="12"
+                    ToolTip="Changer le raccourci" Click="Expand_Click"/>
+            <Button Style="{StaticResource IconButton}" Background="Transparent" Content="&#xE8B9;" ToolTip="Ouvrir l'Editor (captures récentes)" Click="OpenEditor_Click"/>
+            <Button Style="{StaticResource IconButton}" Background="Transparent" Content="&#xE713;" ToolTip="Préférences" Click="Preferences_Click"/>
+            <Button Style="{StaticResource IconButton}" Background="Transparent" Content="&#xE740;" ToolTip="Ouvrir le panneau complet" Click="Expand_Click"/>
+            <Button Style="{StaticResource IconButton}" Background="Transparent" Content="&#xE711;" FontSize="11" ToolTip="Masquer (reste dans la zone de notification)" Click="Hide_Click"/>
+        </StackPanel>
+    </Border>
+</Window>

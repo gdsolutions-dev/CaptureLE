@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/CaptureLE.Core/CaptureLE.Core.csproj" />
+    <Project Path="src/CaptureLE/CaptureLE.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/CaptureLE.Tests/CaptureLE.Tests.csproj" />
+  </Folder>
+</Solution>

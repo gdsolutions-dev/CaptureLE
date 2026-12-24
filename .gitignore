@@ -1,0 +1,8 @@
+.qodo/
+bin/
+obj/
+.vs/
+*.user
+publish/
+.superpowers/
+installer/Output/
