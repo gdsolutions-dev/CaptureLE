@@ -2,6 +2,10 @@
 
 Capture d'écran façon Snagit pour Windows 11 : capture d'une zone, retouche (flou, remplissage), copier / enregistrer.
 
+![Fenêtre de capture](docs/images/capture.png)
+
+![Editor](docs/images/editor.png)
+
 ## Utiliser
 
 - Lancer `CaptureLE.exe` : icône dans la zone de notification + fenêtre de capture.
